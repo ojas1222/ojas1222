@@ -1,0 +1,27 @@
+{
+  "name": "ojas1222",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Personal portfolio website",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/ojas1222/ojas1222.git"
+  },
+  "keywords": [],
+  "author": "Ojas Rastogi",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/ojas1222/ojas1222/issues"
+  },
+  "homepage": "https://github.com/ojas1222/ojas1222#readme",
+  "devDependencies": {
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}

@@ -1,0 +1,34 @@
+/* Default: dark theme */
+:root,
+[data-theme='dark'] {
+  --bg: #0e0e10;
+  --surface: #141417;
+  --surface-hover: #19191d;
+  --border: #27272a;
+  --border-strong: #3f3f46;
+  --text: #ededed;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent: #10b981;
+  --accent-soft: rgba(16, 185, 129, 0.12);
+}
+
+/* Light theme override */
+[data-theme='light'] {
+  --bg: #fafafa;
+  --surface: #ffffff;
+  --surface-hover: #f4f4f5;
+  --border: #e4e4e7;
+  --border-strong: #d4d4d8;
+  --text: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --accent: #059669;
+  --accent-soft: rgba(5, 150, 105, 0.1);
+}
+
+:root {
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  --max-width: 780px;
+}

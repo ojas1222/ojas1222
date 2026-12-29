@@ -1,41 +1,32 @@
-<!DOCTYPE html>
-<html>
-<head>
-	<meta charset="utf-8">
-	<title>OJAS</title>
-	<link rel="stylesheet" type="text/css" href="style.css">
-</head>
-<body>
-	<header>
-		<div class="main">
-			<div class="logo">
-				<img src="images/logo.png">
-			</div>
-			<ul>
-				<li class="active"><a href="index.html">Home</a></li>
-				<li><a href="about.html">About</a></li>
-				<li><a href="projects.html">Projects</a></li>
-			</ul>
-		</div>
-		<div class="title">
-			<h1>Hi! I am Ojas Rastogi 👋</h1>
-		</div>
-	</header>
-	<div class="footer">
-		<div class="footer-content">
-			<a href="https://github.com/ojas1222" target="_blank">
-				<img src="images/github.svg">
-			</a>
-			<a href="mailto:ojas1222@gmail.com" target="_blank">
-				<img src="images/gmail.svg">
-			</a>
-			<a href="https://www.instagram.com/o_rastogi07/" target="_blank">
-				<img src="images/instagram.svg">
-			</a>
-		</div>
-		<div class="footer-bottom">
-			&copy; Made By Ojas Rastogi
-		</div>
-	</div>
-</body>
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Ojas Rastogi — Computer Science & Engineering undergraduate at VIT Chennai."
+    />
+    <title>Ojas Rastogi</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply saved theme immediately so the page doesn't flash on reload
+      (function () {
+        const saved = localStorage.getItem('theme');
+        if (saved === 'light' || saved === 'dark') {
+          document.documentElement.setAttribute('data-theme', saved);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="app"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
 </html>
