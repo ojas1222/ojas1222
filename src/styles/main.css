@@ -629,3 +629,7 @@ a {
     transition: none;
   }
 }
+
+section[id] {
+  scroll-margin-top: 64px;
+}
