@@ -237,6 +237,7 @@ function setupTypewriter(): void {
 }
 
 // for scroll spy
+// Highlights the matching header link as the user scrolls through sections
 function setupScrollSpy(): void {
   const sections = document.querySelectorAll<HTMLElement>('main section[id]');
   const navLinks = document.querySelectorAll<HTMLAnchorElement>(
@@ -244,25 +245,37 @@ function setupScrollSpy(): void {
   );
   if (!sections.length || !navLinks.length) return;
 
-  const observer = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        const id = entry.target.getAttribute('id');
+  const setActive = (id: string) => {
+    navLinks.forEach((link) => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
+    });
+  };
 
-        navLinks.forEach((link) => {
-          const isMatch = link.getAttribute('href') === `#${id}`;
-          link.classList.toggle('active', isMatch);
-        });
-      });
-    },
-    {
-      // Triggers when the section crosses the upper-middle band of the viewport
-      rootMargin: '-25% 0px -60% 0px',
+  const onScroll = () => {
+    // If the user is at (or within 20px of) the bottom of the page, highlight the last section
+    const atBottom =
+      window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 20;
+
+    if (atBottom) {
+      setActive(sections[sections.length - 1].id);
+      return;
     }
-  );
 
-  sections.forEach((section) => observer.observe(section));
+    // Otherwise, pick the last section whose top has scrolled past 30% down the viewport
+    const marker = window.scrollY + window.innerHeight * 0.3;
+    let currentId = sections[0].id;
+
+    sections.forEach((section) => {
+      if (section.offsetTop <= marker) {
+        currentId = section.id;
+      }
+    });
+
+    setActive(currentId);
+  };
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll(); // run once on initial load so "Me!" is highlighted right away
 }
 
 // Fades and lifts each section slightly the first time it scrolls into view
