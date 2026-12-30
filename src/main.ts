@@ -3,7 +3,7 @@ import './styles/main.css';
 
 import { profile } from './data/profile';
 import { skillGroups } from './data/skills';
-import { renderHeader } from './components/header';
+import { renderHeader, setupMobileMenu } from './components/header';
 import { renderProjectsSection, setupProjectInteractions } from './components/projects';
 import { renderFooter } from './components/footer';
 
@@ -23,10 +23,20 @@ function renderHero(): string {
           <h1>${profile.name}</h1>
           <p class="hero-role">${profile.role}</p>
           <p class="hero-bio">${profile.bio}</p>
+          <p class="hero-typed-line">
+            <span id="typed-word" class="typed-word"></span><span id="typed-dots" class="typed-dots"></span><span class="typed-cursor" aria-hidden="true">|</span>
+          </p>
           <div class="hero-actions">
             <a class="btn" href="${profile.github}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
             <a class="btn" href="${profile.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="btn" href="mailto:${profile.email}">Email</a>
+            <button
+              id="copy-email-btn"
+              class="btn"
+              type="button"
+              data-email="${profile.email}"
+            >
+              Copy Email
+            </button>
           </div>
         </div>
         <img
@@ -141,6 +151,147 @@ function setupThemeToggle(): void {
   });
 }
 
+function setupCopyEmail(): void {
+  const copyBtn = document.getElementById('copy-email-btn');
+  if (!copyBtn) return;
+
+  copyBtn.addEventListener('click', async () => {
+    const email = copyBtn.getAttribute('data-email');
+    if (!email) return;
+
+    try {
+      await navigator.clipboard.writeText(email);
+      copyBtn.textContent = 'Address Copied ✓';
+      copyBtn.classList.add('copied');
+
+      setTimeout(() => {
+        copyBtn.textContent = 'Email';
+        copyBtn.classList.remove('copied');
+      }, 2000);
+    } catch {
+      // Fallback if clipboard API is blocked by browser permissions
+      window.location.href = `mailto:${email}`;
+    }
+  });
+}
+
+function setupTypewriter(): void {
+  const wordEl = document.getElementById('typed-word');
+  const dotsEl = document.getElementById('typed-dots');
+  if (!wordEl || !dotsEl) return;
+
+  const words = [
+    'Learning',
+    'Building',
+    'Breaking things',
+    'Exploring',
+    'Researching',
+  ];
+  const suffix = '...';
+
+  // Respect users who prefer reduced motion
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    wordEl.textContent = words[0];
+    dotsEl.textContent = suffix;
+    return;
+  }
+
+  let wordIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  const renderText = (fullText: string, wordLength: number) => {
+    wordEl.textContent = fullText.slice(0, wordLength);
+    dotsEl.textContent = fullText.slice(wordLength);
+  };
+
+  const tick = () => {
+    const word = words[wordIndex];
+    const fullText = word + suffix;
+
+    if (!isDeleting) {
+      charIndex++;
+      renderText(fullText.slice(0, charIndex), word.length);
+
+      if (charIndex === fullText.length) {
+        isDeleting = true;
+        setTimeout(tick, 1400); // pause when done typing
+        return;
+      }
+      setTimeout(tick, 75);
+    } else {
+      charIndex--;
+      renderText(fullText.slice(0, charIndex), word.length);
+
+      if (charIndex === 0) {
+        isDeleting = false;
+        wordIndex = (wordIndex + 1) % words.length;
+        setTimeout(tick, 350); // pause before next word
+        return;
+      }
+      setTimeout(tick, 40);
+    }
+  };
+
+  tick();
+}
+
+// for scroll spy
+function setupScrollSpy(): void {
+  const sections = document.querySelectorAll<HTMLElement>('main section[id]');
+  const navLinks = document.querySelectorAll<HTMLAnchorElement>(
+    '.nav-links a, .mobile-nav-inner a'
+  );
+  if (!sections.length || !navLinks.length) return;
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const id = entry.target.getAttribute('id');
+
+        navLinks.forEach((link) => {
+          const isMatch = link.getAttribute('href') === `#${id}`;
+          link.classList.toggle('active', isMatch);
+        });
+      });
+    },
+    {
+      // Triggers when the section crosses the upper-middle band of the viewport
+      rootMargin: '-25% 0px -60% 0px',
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}
+
+// Fades and lifts each section slightly the first time it scrolls into view
+function setupScrollReveal(): void {
+  const sections = document.querySelectorAll<HTMLElement>('main .section');
+  if (!sections.length) return;
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    return;
+  }
+
+  sections.forEach((section) => section.classList.add('reveal'));
+
+  const observer = new IntersectionObserver(
+    (entries, obs) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('visible');
+        obs.unobserve(entry.target); // animate only once
+      });
+    },
+    {
+      threshold: 0.12,
+    }
+  );
+
+  sections.forEach((section) => observer.observe(section));
+}
+
 // Mount the app
 const app = document.getElementById('app');
 if (app) {
@@ -157,5 +308,10 @@ if (app) {
   `;
 
   setupThemeToggle();
+  setupMobileMenu();
   setupProjectInteractions();
+  setupCopyEmail();
+  setupTypewriter();
+  setupScrollSpy();
+  setupScrollReveal();
 }

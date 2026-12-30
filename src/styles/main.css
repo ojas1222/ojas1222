@@ -11,6 +11,31 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Custom thin scrollbar (Firefox) */
+html {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border-strong) var(--bg);
+}
+
+/* Custom thin scrollbar (Chrome, Edge, Safari) */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: var(--border-strong);
+  border-radius: 999px;
+  border: 2px solid var(--bg); /* creates subtle breathing room around the thumb */
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: var(--text-muted);
+}
+
 body {
   background-color: var(--bg);
   color: var(--text);
@@ -96,6 +121,45 @@ a {
   color: var(--text);
 }
 
+/* css for mobile users */
+.menu-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.menu-toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--text);
+}
+
+.mobile-nav {
+  display: none;
+  border-top: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.mobile-nav-inner {
+  display: flex;
+  flex-direction: column;
+  padding: 12px 24px 16px;
+  gap: 12px;
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.mobile-nav-inner a:hover {
+  color: var(--text);
+}
+
 /* Hero Section */
 .hero {
   padding: 64px 0 48px;
@@ -162,7 +226,35 @@ a {
 .hero-bio {
   color: var(--text-secondary);
   max-width: 620px;
-  margin-bottom: 28px;
+  margin-bottom: 14px;
+}
+
+.hero-typed-line {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  margin-bottom: 24px;
+  min-height: 1.6em;
+}
+
+.typed-word {
+  color: var(--text);
+}
+
+.typed-dots {
+  color: var(--accent);
+}
+
+.typed-cursor {
+  display: inline-block;
+  margin-left: 2px;
+  color: var(--accent);
+  animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
 }
 
 .hero-actions {
@@ -182,12 +274,26 @@ a {
   border: 1px solid var(--border);
   background: var(--surface);
   color: var(--text);
-  transition: border-color 0.15s ease, background-color 0.15s ease;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 0.1s ease;
 }
 
 .btn:hover {
   border-color: var(--border-strong);
   background: var(--surface-hover);
+}
+
+.btn:active {
+  transform: scale(0.98);
+}
+
+.btn {
+  cursor: pointer;
+}
+
+.btn.copied {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Generic Sections */
@@ -252,11 +358,13 @@ a {
   border-radius: 8px;
   background: var(--surface);
   padding: 20px;
-  transition: border-color 0.15s ease;
+  transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 
 .project-card:hover {
   border-color: var(--border-strong);
+  background: var(--surface-hover);
+  transform: translateY(-2px);
 }
 
 .project-top {
@@ -460,6 +568,14 @@ a {
     display: none;
   }
 
+  .menu-toggle {
+    display: inline-flex;
+  }
+
+  .mobile-nav.open {
+    display: block;
+  }
+
   .hero-layout {
     flex-direction: column-reverse;
     align-items: flex-start;
@@ -480,5 +596,36 @@ a {
   .project-top {
     flex-direction: column;
     gap: 2px;
+  }
+}
+
+/* Active section highlight in header nav (Scroll Spy) */
+.nav-links a {
+  transition: color 0.15s ease;
+}
+
+.nav-links a.active,
+.mobile-nav-inner a.active {
+  color: var(--accent);
+  font-weight: 500;
+}
+
+/* Smooth scroll-reveal for sections */
+.section.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.section.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .section.reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }

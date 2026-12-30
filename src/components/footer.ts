@@ -5,7 +5,7 @@ export function renderFooter(): string {
 
   return `
     <footer class="container site-footer">
-      <span>© ${year} ${profile.name}</span>
+      <span>© ${year} ${profile.name} · Updated ${__LAST_UPDATED__}</span>
       <div class="footer-links">
         <a href="mailto:${profile.email}">Email</a>
         <a href="${profile.github}" target="_blank" rel="noopener noreferrer">GitHub</a>
