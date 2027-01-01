@@ -3,7 +3,7 @@ export const profile = {
   role: 'Computer Science & Engineering Undergraduate @ VIT Chennai',
   location: 'Chennai / Noida, India',
   availability: 'Always building · Open to connect',
-  bio: 'Computer Science and Engineering undergraduate driven by a deep curiosity for algorithms, distributed systems, cloud computing, and neural networks, alongside a keen interest in research in cybersecurity. Passionate about continuous learning and building resilient, intelligent software, I’m always interested in intriguing technical puzzles or fun and challenging opportunities.',
+  bio: 'Computer Science and Engineering undergraduate driven by a deep curiosity for algorithms, distributed systems, cloud computing, and machine learning. Passionate about continuous learning and building resilient, intelligent software—mostly just here to figure out how things work, build cool projects, and learn from the people around me.',
   email: 'ojas.rastogi2025@vitstudent.ac.in',
   github: 'https://github.com/ojas1222',
   linkedin: 'https://www.linkedin.com/in/ojas-rastogi-996691390/',

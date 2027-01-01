@@ -21,10 +21,11 @@ export const projects: Project[] = [
       'A Kafka-inspired distributed message broker built from scratch in Java for reliable producer-consumer communication under real-time market-data workloads.',
     tech: ['Java 17', 'Apache ZooKeeper', 'Maven', 'Distributed Systems'],
     details: [
-        'Built a Kafka-inspired distributed message broker with a custom binary protocol supporting 4 request types and concurrent request handling via a 10-thread worker pool, achieving up to 1500 messages/sec single-broker throughput.',
-      'Implemented leader-follower replication with offset validation, synchronous replication acknowledgments, and automatic replica catch-up, sustaining up to 1,000 messages/sec at 15-20 ms average produce latency.',
+        'Built a Kafka-inspired distributed message broker with a custom binary protocol supporting 4 request types and concurrent request handling via a 10-thread worker pool, achieving up to 10000 messages/sec single-broker throughput.',
+      'Implemented leader-follower replication with offset validation, synchronous replication acknowledgments, and automatic replica catch-up, sustaining up to 7,500 messages/sec at 20 ms average produce latency on a multi-broker local setup.',
       'Developed persistent partition storage using 1 MB log segments, 16-byte offset index entries, and restart-time offset recovery.',
       'Integrated ZooKeeper-based broker discovery and controller election with a Yahoo Finance market-data pipeline, fetching stock prices every second and calculating returns.',
+      'Benchmarked on AMD Ryzen 7 AI 350 (8-core processor)',
     ],
     repoUrl: 'https://github.com/ojas1222/Quanta',
   },
